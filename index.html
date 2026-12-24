@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adrian's — Pizzeria • Kebab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIORE FISSA A 3 COLONNE -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- Sinistra: Logo circolare (prova logo.webp -> logo.png -> logo.jpg -> fallback SVG) -->
+      <a href="#home" class="brand-logo" aria-label="Torna alla home">
+        <img id="site-logo" src="logo.webp" alt="Adrian's Logo" />
+      </a>
+
+      <!-- Centro: Nome e sottotitolo -->
+      <div class="brand-center">
+        <span class="brand-title">Adrian's</span>
+        <span class="brand-subtitle">Pizzeria • Kebab</span>
+      </div>
+
+      <!-- Destra: Tre lineette (menu hamburger) -->
+      <button id="menu-toggle" class="hamburger" aria-label="Apri menu" aria-expanded="false" aria-controls="drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- OVERLAY E MENU LATERALE (DRAWER) -->
+  <div id="drawer-overlay" class="drawer-overlay" hidden></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">Adrian's</div>
+        <div class="drawer-sub">Pizzeria • Kebab</div>
+      </div>
+      <button id="menu-close" class="drawer-close" aria-label="Chiudi menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <a href="#home" class="drawer-link">Home</a>
+      <a href="#offerte" class="drawer-link">Offerte &amp; Menù</a>
+      <a href="#listino" class="drawer-link">Listino Prezzi</a>
+      <a href="#delivery" class="drawer-link">Delivery (Glovo / Just Eat / Deliveroo)</a>
+      <a href="#contatti" class="drawer-link">Contatti &amp; Contanti</a>
+    </nav>
+
+    <div class="drawer-footer">
+      <p class="drawer-label">Chiama per informazioni</p>
+      <a href="tel:3887369019" class="drawer-phone">📞 388 736 9019</a>
+      <a href="tel:3510985751" class="drawer-phone">📞 351 098 5751</a>
+      <p class="drawer-address">📍 Via Guido Miglioli 5, Roma</p>
+    </div>
+  </aside>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" src="logo.webp" alt="Adrian's Pizzeria Kebab" />
+      </div>
+      <h1>Adrian's</h1>
+      <p class="hero-sub">Pizzeria • Kebab • Tavola Calda</p>
+      <p class="hero-desc">
+        Pizze tonde, pinse romane, kebab espressi, fritti artigianali e tavola calda.
+        Consulta il listino completo, scopri le offerte o ordina tramite le app di delivery.
+      </p>
+      <div class="hero-actions">
+        <a href="#listino" class="btn btn-gold">Sfoglia il Listino</a>
+        <a href="#delivery" class="btn btn-outline">App Delivery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE OFFERTE -->
+  <section id="offerte" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Promo &amp; Combo</span>
+        <h2>Offerte &amp; Menù</h2>
+        <p>Le combinazioni pensate per singoli, coppie, famiglie e serate partita.</p>
+      </div>
+
+      <!-- Highlight Offerta Pizza alla Pala -->
+      <div class="promo-banner">
+        <div class="promo-badge">OFFERTA SPECIALE</div>
+        <div class="promo-body">
+          <h3>Pizza alla Pala</h3>
+          <p>1 metro di Pizza Margherita + <strong>2 supplì omaggio</strong> (3/4 persone)</p>
+        </div>
+        <div class="promo-price">€ 15,00</div>
+      </div>
+
+      <div id="offerte-grid" class="offerte-grid"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE LISTINO -->
+  <section id="listino" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Prezzi Chiari</span>
+        <h2>Listino Completo</h2>
+        <p>Filtra per categoria o cerca un piatto per nome o ingrediente.</p>
+      </div>
+
+      <div class="listino-controls">
+        <div class="search-wrap">
+          <input id="search-input" type="search" placeholder="Cerca pizza, kebab, supplì, bibita..." aria-label="Cerca nel listino" />
+        </div>
+        <div id="category-tabs" class="tabs" role="tablist" aria-label="Categorie listino"></div>
+      </div>
+
+      <div id="listino-container" class="listino-container"></div>
+    </div>
+  </section>
+
+  <!-- SEZIONE DELIVERY -->
+  <section id="delivery" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">A Casa Tua</span>
+        <h2>Ordina con le App Delivery</h2>
+        <p>Scegli la tua piattaforma preferita per ricevere i nostri piatti direttamente a casa.</p>
+      </div>
+
+      <div class="delivery-grid">
+        <!-- Inserisci qui sotto il link reale del profilo Glovo al posto di # -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="delivery-card delivery-glovo">
+          <div class="delivery-badge">Glovo</div>
+          <h3>Glovo</h3>
+          <p>Consegna rapida in zona. Apri il nostro profilo ufficiale su Glovo.</p>
+          <span class="delivery-cta">Vai su Glovo &rarr;</span>
+        </a>
+
+        <!-- Inserisci qui sotto il link reale del profilo Just Eat al posto di # -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="delivery-card delivery-justeat">
+          <div class="delivery-badge">Just Eat</div>
+          <h3>Just Eat</h3>
+          <p>Sfoglia il menù e ordina comodamente tramite l'app Just Eat.</p>
+          <span class="delivery-cta">Vai su Just Eat &rarr;</span>
+        </a>
+
+        <!-- Inserisci qui sotto il link reale del profilo Deliveroo al posto di # -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="delivery-card delivery-deliveroo">
+          <div class="delivery-badge">Deliveroo</div>
+          <h3>Deliveroo</h3>
+          <p>Traccia l'ordine in tempo reale direttamente su Deliveroo.</p>
+          <span class="delivery-cta">Vai su Deliveroo &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEZIONE CONTATTI & CONTANTI -->
+  <section id="contatti" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Dove Siamo</span>
+        <h2>Contatti &amp; Pagamenti</h2>
+        <p>Passa a trovarci in sede o chiamaci direttamente.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <h3>Indirizzo</h3>
+          <p>Via Guido Miglioli 5<br />Roma</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <h3>Telefono</h3>
+          <p>
+            <a href="tel:3887369019">388 736 9019</a><br />
+            <a href="tel:3510985751">351 098 5751</a>
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">💵</div>
+          <h3>Contanti &amp; Pagamenti</h3>
+          <p>Accettiamo pagamenti in <strong>Contanti</strong> direttamente in sede o al ritiro.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">⏱️</div>
+          <h3>Tempi &amp; Avviso</h3>
+          <p>Ci riserviamo 15 minuti di anticipo e ritardo sull'orario concordato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Adrian's</strong> — Pizzeria • Kebab
+      </div>
+      <div class="footer-info">
+        Via Guido Miglioli 5, Roma &bull; Tel. 388 736 9019 / 351 098 5751
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
