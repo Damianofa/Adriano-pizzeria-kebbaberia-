@@ -298,12 +298,6 @@ const menuCategories = [
       { name: "Insalata di Mare", desc: "Secondo di pesce", price: "€ 4,00" },
       { name: "Verdure Cotte", desc: "Contorno", price: "€ 4,00" },
       { name: "Patate al Forno", desc: "Contorno", price: "€ 3,50" },
-      { name: "Menù: Primo + Secondo + Contorno", desc: "Tavola calda", price: "€ 9,00" },
-      { name: "Menù: Secondo + Contorno + Acqua", desc: "Tavola calda", price: "€ 7,00" },
-      { name: "Menù: Primo + Contorno + Acqua", desc: "Tavola calda", price: "€ 6,50" },
-      { name: "Menù: Contorno + Insalata + Acqua", desc: "Tavola calda", price: "€ 6,00" },
-      { name: "Menù: Primo + Acqua", desc: "Tavola calda", price: "€ 5,00" },
-      { name: "Menù: Secondo + Acqua", desc: "Tavola calda", price: "€ 5,00" },
     ],
   },
   {
