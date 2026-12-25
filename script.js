@@ -103,7 +103,7 @@ const offerteData = [
     title: "Mix Fritti",
     tag: "Fritti",
     items: ["5 Supplì", "5 Crocchette", "5 Mozzarelline", "1 Porzione patatine fritte"],
-    price: "€ 14,00",
+    price: "€ 18,50",
   },
 ];
 
@@ -286,9 +286,9 @@ const menuCategories = [
       { name: "Parmigiana", desc: "Melanzane alla parmigiana", price: "€ 6,00" },
       { name: "Frittura di Calamari", desc: "Pesce fritto", price: "€ 7,50" },
       { name: "Riso Bianco", desc: "Piatto semplice", price: "€ 4,00" },
-      { name: "Riso con Verdure", desc: "Piatto unico", price: "€ 7,50" },
-      { name: "Riso con Pollo", desc: "Piatto unico", price: "€ 8,50" },
-      { name: "Riso con Vitello", desc: "Piatto unico", price: "€ 7,00" },
+      { name: "Riso con Verdure", desc: "Piatto unico", price: "€ 5,00" },
+      { name: "Riso con Pollo", desc: "Piatto unico", price: "€ 7,00" },
+      { name: "Riso con Vitello", desc: "Piatto unico", price: "€ 8,50" },
       { name: "Secondi Piatti", desc: "Scelta del giorno", price: "€ 6,50" },
       { name: "Cotoletta", desc: "Secondo piatto", price: "€ 6,50" },
       { name: "Mezzo Pollo con Patate", desc: "Secondo + contorno", price: "€ 6,50" },
