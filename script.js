@@ -94,8 +94,8 @@ const offerteData = [
     price: "€ 34,00",
   },
   {
-    title: "Super Offerta La Pala",
-    tag: "La Pala",
+    title: "Menù Calcio (La Pala)",
+    tag: "Super Offerta La Pala",
     items: ["1 Pala famiglia fino a 3 gusti", "Omaggio 3 supplì"],
     price: "€ 25,00",
   },
