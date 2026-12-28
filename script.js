@@ -59,19 +59,21 @@ function closeDrawer() {
   document.body.style.overflow = "";
 }
 
-menuToggle.addEventListener("click", openDrawer);
-menuClose.addEventListener("click", closeDrawer);
-drawerOverlay.addEventListener("click", closeDrawer);
+if (menuToggle && menuClose && drawer && drawerOverlay) {
+  menuToggle.addEventListener("click", openDrawer);
+  menuClose.addEventListener("click", closeDrawer);
+  drawerOverlay.addEventListener("click", closeDrawer);
 
-document.querySelectorAll(".drawer-link").forEach((link) => {
-  link.addEventListener("click", closeDrawer);
-});
+  document.querySelectorAll(".drawer-link").forEach((link) => {
+    link.addEventListener("click", closeDrawer);
+  });
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && drawer.classList.contains("open")) {
-    closeDrawer();
-  }
-});
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("open")) {
+      closeDrawer();
+    }
+  });
+}
 
 // 3. DATI OFFERTE
 const offerteData = [
@@ -109,6 +111,7 @@ const offerteData = [
 
 function renderOfferte() {
   const grid = document.getElementById("offerte-grid");
+  if (!grid) return;
   grid.innerHTML = offerteData
     .map(
       (o) => `
@@ -134,6 +137,7 @@ const menuCategories = [
   {
     id: "pizze-rosse",
     label: "Pizze Rosse",
+    halal: true,
     items: [
       { name: "Rossa", desc: "Pomodoro", price: "€ 4,00" },
       { name: "Marinara", desc: "Pom., aglio, olio extra vergine, alici", price: "€ 5,50" },
@@ -152,6 +156,7 @@ const menuCategories = [
   {
     id: "pizze-bianche",
     label: "Pizze Bianche",
+    halal: true,
     items: [
       { name: "4 Formaggi", desc: "Mozz., provola, parm., pecorino, gorgonzola", price: "€ 6,90" },
       { name: "Crostino Cotto", desc: "Mozzarella, prosciutto cotto", price: "€ 6,90" },
@@ -170,6 +175,7 @@ const menuCategories = [
   {
     id: "super-pizza",
     label: "Super Pizza",
+    halal: true,
     items: [
       { name: "Fiorella", desc: "Mozzarella, fiori di zucca, pachino, porcini", price: "€ 7,50" },
       { name: "Fiorin", desc: "Mozzarella, fiori di zucca, alici, olive", price: "€ 7,50" },
@@ -200,6 +206,7 @@ const menuCategories = [
   {
     id: "pinsa-romana",
     label: "Pinsa Romana",
+    halal: true,
     items: [
       { name: "Bianca", desc: "1/4 per 1-2 persone", price: "€ 4,50" },
       { name: "Funghi Rossa", desc: "1/4 per 1-2 persone", price: "€ 6,90" },
@@ -233,6 +240,7 @@ const menuCategories = [
   {
     id: "pinse-fredde-calzoni",
     label: "Pinse Fredde & Calzoni",
+    halal: true,
     items: [
       { name: "Tonno e Pomodoro", desc: "Pinsa fredda", price: "€ 8,50" },
       { name: "Gamberetti e Rughetta", desc: "Pinsa fredda", price: "€ 9,50" },
@@ -249,20 +257,23 @@ const menuCategories = [
   {
     id: "kebab",
     label: "Kebab",
+    halal: true,
+    note: "Ingredienti (insalata verde, verza bianca, verza rossa, patate fritte, pomodori freschi, cipolla fresca, olive verdi, peperoncini sott'aceto, patate piccanti) + salsa bianca, salsa piccante, ketchup, maionese • Ogni ingrediente extra: +€ 0,50 (su panino, piadina, piadina grande e menù)",
     items: [
-      { name: "Panino Kebab", desc: "Classico", price: "€ 6,50" },
-      { name: "Piadina Kebab", desc: "Classica", price: "€ 6,50" },
+      { name: "Panino Kebab", desc: "Classico • massimo 4 ingredienti + salse • extra +€ 0,50 cad.", price: "€ 6,50" },
+      { name: "Piadina Kebab", desc: "Classica • massimo 4 ingredienti + salse • extra +€ 0,50 cad.", price: "€ 6,50" },
       { name: "Calzoni con Kebab", desc: "Calzone ripieno", price: "€ 3,50" },
-      { name: "Piadina Kebab Grande", desc: "Formato grande", price: "€ 9,50" },
+      { name: "Piadina Kebab Grande", desc: "Formato grande • massimo 4 ingredienti + salse • extra +€ 0,50 cad.", price: "€ 9,50" },
       { name: "Piatto Kebab", desc: "Servito al piatto", price: "€ 10,50" },
       { name: "Piatto Kebab + Patatine + Lattina", desc: "Servito al piatto con contorno e bibita", price: "€ 14,00" },
-      { name: "Menù Kebab Medio", desc: "Piadina o panino + supplì + bevanda 33 cl", price: "€ 9,00" },
-      { name: "Menù Kebab Grande", desc: "Panino o piadina + patatine + lattina", price: "€ 10,50" },
+      { name: "Menù Kebab Medio", desc: "Piadina o panino + supplì + bevanda 33 cl • extra +€ 0,50/ingr.", price: "€ 9,00" },
+      { name: "Menù Kebab Grande", desc: "Panino o piadina + patatine + lattina • extra +€ 0,50/ingr.", price: "€ 10,50" },
     ],
   },
   {
     id: "fritti",
     label: "Fritti",
+    halal: true,
     items: [
       { name: "Supplì Primavera", desc: "Fritto classico", price: "€ 1,50" },
       { name: "Supplì Carne", desc: "Fritto classico", price: "€ 1,50" },
@@ -280,6 +291,7 @@ const menuCategories = [
   {
     id: "tavola-calda",
     label: "Tavola Calda",
+    halal: true,
     items: [
       { name: "Primi Piatti", desc: "Piatti del giorno", price: "€ 5,00" },
       { name: "Lasagna", desc: "Al forno", price: "€ 6,00" },
@@ -293,6 +305,7 @@ const menuCategories = [
       { name: "Cotoletta", desc: "Secondo piatto", price: "€ 6,50" },
       { name: "Mezzo Pollo con Patate", desc: "Secondo + contorno", price: "€ 6,50" },
       { name: "Pollo con Patate", desc: "Secondo + contorno", price: "€ 6,50" },
+      { name: "Pollo Intero Arrosto", desc: "Arrosto", price: "€ 12,00" },
       { name: "Insalata Mista", desc: "Contorno", price: "€ 5,00" },
       { name: "Insalatona", desc: "Insalata ricca", price: "€ 6,00" },
       { name: "Insalata di Mare", desc: "Secondo di pesce", price: "€ 7,50" },
@@ -303,8 +316,9 @@ const menuCategories = [
   {
     id: "bibite",
     label: "Bibite",
+    halal: false,
     items: [
-      { name: "Acqua 0,25 lt", desc: "Bottiglietta", price: "€ 1,20" },
+      { name: "Acqua 0,5 L", desc: "Bottiglietta", price: "€ 1,20" },
       { name: "Acqua 1,5 lt", desc: "Bottiglia", price: "€ 1,80" },
       { name: "Coca-Cola Lattina", desc: "0,33 cl", price: "€ 1,70" },
       { name: "Fanta - Sprite Lattina", desc: "0,33 cl", price: "€ 1,70" },
@@ -321,6 +335,7 @@ const listinoContainer = document.getElementById("listino-container");
 const searchInput = document.getElementById("search-input");
 
 function renderTabs() {
+  if (!tabsContainer) return;
   const allTabs = [{ id: "all", label: "Tutte" }, ...menuCategories.map((c) => ({ id: c.id, label: c.label }))];
   tabsContainer.innerHTML = allTabs
     .map(
@@ -342,6 +357,7 @@ function renderTabs() {
 }
 
 function renderListino() {
+  if (!listinoContainer) return;
   const q = searchQuery.trim().toLowerCase();
   const filteredCats = menuCategories
     .filter((cat) => activeCategory === "all" || cat.id === activeCategory)
@@ -351,7 +367,8 @@ function renderListino() {
         (item) =>
           item.name.toLowerCase().includes(q) ||
           item.desc.toLowerCase().includes(q) ||
-          cat.label.toLowerCase().includes(q)
+          cat.label.toLowerCase().includes(q) ||
+          (cat.note && cat.note.toLowerCase().includes(q))
       ),
     }))
     .filter((cat) => cat.items.length > 0);
@@ -365,7 +382,19 @@ function renderListino() {
     .map(
       (cat) => `
       <div class="listino-category">
-        <h3>${cat.label}</h3>
+        <h3>
+          <span>${cat.label}</span>
+          ${
+            cat.halal
+              ? `<span style="display:inline-block; margin-left:12px; font-size:0.85em; font-weight:800; letter-spacing:0.22em; color:#f3d267; text-transform:uppercase;">HALAL FOOD</span>`
+              : ""
+          }
+          ${
+            cat.note
+              ? `<small style="display:block; font-size:0.65em; font-weight:400; opacity:0.85; margin-top:6px; line-height:1.35;">${cat.note}</small>`
+              : ""
+          }
+        </h3>
         <div class="menu-grid">
           ${cat.items
             .map(
@@ -387,10 +416,12 @@ function renderListino() {
     .join("");
 }
 
-searchInput.addEventListener("input", (e) => {
-  searchQuery = e.target.value;
-  renderListino();
-});
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderListino();
+  });
+}
 
 // Avvio iniziale
 renderOfferte();
