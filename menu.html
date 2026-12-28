@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menù — Adrian's Pizzeria • Kebab</title>
+  <title>Adrian's — Pizzeria • Kebab | Roma</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
@@ -14,13 +14,13 @@
   <!-- BARRA SUPERIORE FISSA -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand-logo" aria-label="Torna alla home">
+      <a href="index.html" class="brand-logo" aria-label="Home Adrian's">
         <img id="site-logo" src="logo.webp" alt="Adrian's Logo" />
       </a>
 
       <div class="brand-center">
         <span class="brand-title">Adrian's</span>
-        <span class="brand-subtitle">Menù Digitale</span>
+        <span class="brand-subtitle">Pizzeria • Kebab</span>
       </div>
 
       <button id="menu-toggle" class="hamburger" aria-label="Apri menu" aria-expanded="false" aria-controls="drawer">
@@ -43,11 +43,11 @@
     </div>
 
     <nav class="drawer-nav">
-      <a href="index.html" class="drawer-link">Home Sito</a>
       <a href="#offerte" class="drawer-link">Offerte &amp; Menù</a>
       <a href="#listino" class="drawer-link">Listino Prezzi</a>
-      <a href="index.html#delivery" class="drawer-link">Delivery</a>
-      <a href="index.html#contatti" class="drawer-link">Contatti</a>
+      <a href="menu.html" class="drawer-link">Menù QR</a>
+      <a href="#delivery" class="drawer-link">Delivery</a>
+      <a href="#contatti" class="drawer-link">Contatti</a>
     </nav>
 
     <div class="drawer-footer">
@@ -58,27 +58,23 @@
     </div>
   </aside>
 
-  <!-- SEZIONE LISTINO COMPLETO (APERTURA DIRETTA DA QR) -->
-  <section id="listino" class="section section-alt" style="padding-top: 110px;">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Menù Digitale</span>
-        <h2>Listino Completo</h2>
-        <p>Filtra per categoria o cerca un piatto per nome o ingrediente.</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <img class="hero-logo" src="logo.webp" alt="Adrian's Logo" />
+      <h1>Adrian's Pizzeria</h1>
+      <div style="font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 800; letter-spacing: 0.35em; color: #f3d267; text-transform: uppercase; margin: 10px 0 14px;">
+        HALAL FOOD
       </div>
-
-      <div class="listino-controls">
-        <div class="search-wrap">
-          <input id="search-input" type="search" placeholder="Cerca pizza, kebab, supplì, bibita..." aria-label="Cerca nel listino" />
-        </div>
-        <div id="category-tabs" class="tabs" role="tablist" aria-label="Categorie listino"></div>
+      <p>Pizze tonde • Pinse romane • Kebab • Fritti • Tavola calda</p>
+      <div class="hero-actions">
+        <a href="#listino" class="btn btn-primary">Sfoglia il Menù</a>
+        <a href="menu.html" class="btn btn-outline">Menù QR</a>
       </div>
-
-      <div id="listino-container" class="listino-container"></div>
     </div>
   </section>
 
-  <!-- SEZIONE OFFERTE -->
+  <!-- OFFERTE -->
   <section id="offerte" class="section">
     <div class="container">
       <div class="section-head">
@@ -97,6 +93,47 @@
       </div>
 
       <div id="offerte-grid" class="offerte-grid"></div>
+    </div>
+  </section>
+
+  <!-- LISTINO COMPLETO -->
+  <section id="listino" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Menù Digitale</span>
+        <h2>Listino Completo</h2>
+        <p>Filtra per categoria o cerca un piatto per nome o ingrediente.</p>
+      </div>
+
+      <div class="listino-controls">
+        <div class="search-wrap">
+          <input id="search-input" type="search" placeholder="Cerca pizza, kebab, supplì, bibita..." aria-label="Cerca nel listino" />
+        </div>
+        <div id="category-tabs" class="tabs" role="tablist" aria-label="Categorie listino"></div>
+      </div>
+
+      <div id="listino-container" class="listino-container"></div>
+    </div>
+  </section>
+
+  <!-- DELIVERY & CONTATTI -->
+  <section id="delivery" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Consegna a Domicilio</span>
+        <h2>Delivery</h2>
+        <p>Ordina telefonicamente ai numeri 388 736 9019 o 351 098 5751.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Dove Siamo</span>
+        <h2>Contatti</h2>
+        <p>Via Guido Miglioli 5, Roma • Tel. 388 736 9019 / 351 098 5751</p>
+      </div>
     </div>
   </section>
 
