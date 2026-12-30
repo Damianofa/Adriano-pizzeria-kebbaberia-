@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        if (!localStorage.getItem("adrians_cookie_consent_v1")) {
+          document.documentElement.classList.add("cookie-locked");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -125,9 +134,18 @@
         <p>Ordina telefonicamente ai numeri 388 736 9019 o 351 098 5751 oppure sulle app.</p>
       </div>
       <div class="delivery-links">
-        <a id="link-deliveroo" href="https://deliveroo.it/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Deliveroo</a>
-        <a id="link-justeat" href="https://www.justeat.it/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Just Eat</a>
-        <a id="link-glovo" href="https://glovoapp.com/it/it/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Glovo</a>
+        <a id="link-deliveroo" href="https://deliveroo.it/" target="_blank" rel="noopener noreferrer" class="delivery-btn delivery-deliveroo">
+          <span class="delivery-badge" aria-hidden="true">D</span>
+          <span>Deliveroo</span>
+        </a>
+        <a id="link-justeat" href="https://www.justeat.it/" target="_blank" rel="noopener noreferrer" class="delivery-btn delivery-justeat">
+          <span class="delivery-badge" aria-hidden="true">JE</span>
+          <span>Just Eat</span>
+        </a>
+        <a id="link-glovo" href="https://glovoapp.com/it/it/" target="_blank" rel="noopener noreferrer" class="delivery-btn delivery-glovo">
+          <span class="delivery-badge" aria-hidden="true">G</span>
+          <span>Glovo</span>
+        </a>
       </div>
     </div>
   </section>
