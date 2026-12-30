@@ -427,3 +427,73 @@ if (searchInput) {
 renderOfferte();
 renderTabs();
 renderListino();
+
+const COOKIE_STORAGE_KEY = "adrians_cookie_consent_v1";
+
+function initCookieBanner() {
+  const banner = document.getElementById("cookie-banner");
+  const btnAccept = document.getElementById("cookie-accept");
+  const btnReject = document.getElementById("cookie-reject");
+  const btnOpenSettings = document.getElementById("open-cookie-settings");
+
+  if (!banner) return;
+
+  function loadConsent() {
+    try {
+      const raw = localStorage.getItem(COOKIE_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyScrollLock(locked) {
+    document.documentElement.classList.toggle("cookie-locked", locked);
+    document.body.classList.toggle("cookie-locked", locked);
+  }
+
+  function saveConsent(acceptedAll) {
+    try {
+      localStorage.setItem(
+        COOKIE_STORAGE_KEY,
+        JSON.stringify({
+          necessary: true,
+          all: Boolean(acceptedAll),
+          updatedAt: new Date().toISOString(),
+        })
+      );
+    } catch {}
+    banner.hidden = true;
+    applyScrollLock(false);
+  }
+
+  const existing = loadConsent();
+  if (!existing) {
+    banner.hidden = false;
+    applyScrollLock(true);
+  } else {
+    banner.hidden = true;
+    applyScrollLock(false);
+  }
+
+  if (btnAccept) {
+    btnAccept.addEventListener("click", () => saveConsent(true));
+  }
+
+  if (btnReject) {
+    btnReject.addEventListener("click", () => saveConsent(false));
+  }
+
+  if (btnOpenSettings) {
+    btnOpenSettings.addEventListener("click", () => {
+      banner.hidden = false;
+      applyScrollLock(true);
+    });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initCookieBanner);
+} else {
+  initCookieBanner();
+}
